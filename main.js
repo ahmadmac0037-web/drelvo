@@ -159,6 +159,25 @@
     });
   }
 
+  /* ---------- "A day with Drelvo" timeline line ---------- */
+  var day = document.querySelector(".day");
+  if (day) {
+    if ("IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var dio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("live");
+            dio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      dio.observe(day);
+    } else {
+      day.classList.add("live");
+    }
+  }
+
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll(".faq-item").forEach(function (item) {
     var q = item.querySelector(".faq-q");
