@@ -13,7 +13,7 @@
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><span class="dot"></span>ZUN<em>AI</em></a>
+    <a class="logo" href="index.html"><span class="dot"></span>DREL<em>VO</em></a>
     <nav>
       <a href="features.html">Features</a>
       <a href="characters.html" class="active">Characters</a>
@@ -54,12 +54,47 @@
           <div class="look-card featured" style="max-width:380px;margin:0 auto">
             <div class="ph">
               <span class="badge free">Free</span>
-              <img src="assets/nyra-hero.webp" alt="Nyra — the free default Drelvo character, a young woman with long indigo-to-teal hair and a glowing core pendant" width="1120" height="2240" loading="lazy">
+              <video class="anim-frame" autoplay muted loop playsinline poster="assets/nyra-hero.webp" aria-label="Nyra, animated — she listens, thinks, smiles and speaks along with the conversation">
+                <source src="assets/nyra-animation.mp4" type="video/mp4">
+                <img src="assets/nyra-hero.webp" alt="Nyra — the free default Drelvo character, a young woman with long indigo-to-teal hair and a glowing core pendant" width="1120" height="2240" loading="lazy">
+              </video>
             </div>
             <div class="body">
               <h3>Nyra</h3>
               <p class="persona">Your default companion — warm, funny, and she remembers everything.</p>
               <p class="voice">🎙️ <b>Her voice:</b> warm, friendly best-friend voice — natural pace, expressive but never over the top.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SWITCHER DEMO -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="demo reveal">
+        <div class="center" style="margin-bottom:30px">
+          <p class="kicker">Try it here</p>
+          <h2>The switcher, in your browser</h2>
+          <p class="lead" style="margin:0 auto">This is exactly how it feels in the app: tap a face, and watch them listen, think, talk and light up. Go on — click around.</p>
+        </div>
+        <div class="demo-grid">
+          <div>
+            <div class="demo-stage" id="demoStage" aria-live="polite"></div>
+            <div class="demo-thumbs" id="demoThumbs" role="tablist" aria-label="Choose a character"></div>
+          </div>
+          <div class="demo-info">
+            <span class="tag" id="demoTier">Free · Every account</span>
+            <h3 id="demoName">Nyra</h3>
+            <p class="persona" id="demoPersona"></p>
+            <p class="voice" id="demoVoice"></p>
+            <div class="expr-row" id="demoExprs">
+              <span class="lbl">Mood</span>
+            </div>
+            <p class="demo-note">A tiny taste of the real thing — in the app, the expressions follow the conversation itself: listening while you speak, thinking while Drelvo works, talking as the reply lands. Premium looks are previewed freely here; in the app they come with any paid plan or character pack.</p>
+            <div style="margin-top:22px">
+              <a class="btn primary" href="download.html">Get the real thing — free</a>
             </div>
           </div>
         </div>
@@ -217,7 +252,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><span class="dot"></span>ZUN<em>AI</em></a>
+        <a class="logo" href="index.html"><span class="dot"></span>DREL<em>VO</em></a>
         <p class="blurb">An AI character that lives in your Mac — talks with you, remembers you, and helps out. Built for Mac, first and always.</p>
         <p class="blurb">Contact: support@drelvo (coming soon)</p>
       </div>
@@ -250,5 +285,6 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

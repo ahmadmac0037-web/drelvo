@@ -22,10 +22,15 @@
     stars.appendChild(frag);
   }
 
-  /* ---------- header state + mobile nav ---------- */
+  /* ---------- header state + scroll progress + mobile nav ---------- */
   var header = document.querySelector("header");
+  var progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  document.body.appendChild(progress);
   function onScroll() {
     if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -116,16 +121,42 @@
         var start = null;
         function tick(ts) {
           if (!start) start = ts;
-          var p = Math.min((ts - start) / 1400, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
+          var p = Math.min((ts - start) / 1500, 1);
+          var eased = 1 - Math.pow(1 - p, 4);
           el.textContent = Math.round(target * eased) + suffix;
           if (p < 1) requestAnimationFrame(tick);
+          else el.classList.add("done");
         }
         requestAnimationFrame(tick);
         cio.unobserve(el);
       });
     }, { threshold: 0.5 });
     nums.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ---------- hover tilt physics on cards ---------- */
+  if (window.matchMedia("(pointer:fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".card, .look-card, .plan, .post").forEach(function (el) {
+      var raf = null;
+      el.addEventListener("mousemove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - r.left) / r.width - 0.5;
+          var dy = (e.clientY - r.top) / r.height - 0.5;
+          el.classList.add("tilting");
+          el.style.transform = "translateY(-6px) perspective(900px)" +
+            " rotateX(" + (-dy * 4.5).toFixed(2) + "deg)" +
+            " rotateY(" + (dx * 4.5).toFixed(2) + "deg)";
+          raf = null;
+        });
+      });
+      el.addEventListener("mouseleave", function () {
+        el.classList.remove("tilting");
+        el.style.transform = "";
+      });
+    });
   }
 
   /* ---------- FAQ accordion ---------- */
