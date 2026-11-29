@@ -1,0 +1,152 @@
+/* ============================================================
+   DRELVO — shared site behaviour
+   Starfield, scroll reveals, parallax orb, FAQ, counters.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------- starfield ---------- */
+  var stars = document.querySelector(".stars");
+  if (stars) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 90; i++) {
+      var s = document.createElement("i");
+      var size = (Math.random() * 2 + 1).toFixed(1);
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = (Math.random() * 100).toFixed(2) + "%";
+      s.style.top = (Math.random() * 100).toFixed(2) + "%";
+      s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+      frag.appendChild(s);
+    }
+    stars.appendChild(frag);
+  }
+
+  /* ---------- header state + mobile nav ---------- */
+  var header = document.querySelector("header");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var burger = document.querySelector(".burger");
+  var nav = document.querySelector(".nav nav");
+  if (burger && nav) {
+    burger.addEventListener("click", function () { nav.classList.toggle("open"); });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") nav.classList.remove("open");
+    });
+  }
+
+  /* ---------- scroll reveal (IntersectionObserver) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- hero orb parallax (mouse) ---------- */
+  var stage = document.querySelector(".orb-stage");
+  var orb = document.querySelector(".orb");
+  if (stage && orb && window.matchMedia("(pointer:fine)").matches) {
+    var raf = null;
+    stage.addEventListener("mousemove", function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = stage.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        orb.style.translate = (dx * 22) + "px " + (dy * 18) + "px";
+        stage.querySelectorAll(".chip-float").forEach(function (chip, idx) {
+          var depth = (idx + 1) * 5;
+          chip.style.translate = (dx * depth) + "px " + (dy * depth) + "px";
+        });
+        raf = null;
+      });
+    });
+    stage.addEventListener("mouseleave", function () { orb.style.translate = ""; });
+  }
+
+  /* ---------- gentle scroll parallax on [data-parallax] ---------- */
+  var pxEls = document.querySelectorAll("[data-parallax]");
+  if (pxEls.length) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        pxEls.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var speed = parseFloat(el.getAttribute("data-parallax")) || 0.08;
+          var offset = (r.top - window.innerHeight / 2) * speed;
+          el.style.transform = "translateY(" + offset.toFixed(1) + "px)";
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- card spotlight follows cursor ---------- */
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* ---------- count-up stats ---------- */
+  var nums = document.querySelectorAll("[data-count]");
+  if (nums.length && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target, target = parseFloat(el.getAttribute("data-count"));
+        var suffix = el.getAttribute("data-suffix") || "";
+        var start = null;
+        function tick(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 1400, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    if (!q || !a) return;
+    q.addEventListener("click", function () {
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function (other) {
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = null;
+      });
+      if (!open) {
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- footer year ---------- */
+  var year = document.querySelector("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
+})();
