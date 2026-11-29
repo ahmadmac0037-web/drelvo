@@ -483,3 +483,11 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
   .day::before{transform:scaleY(1);transition:none}
   .center h2{animation:none}
 }
+
+/* ---------- account sign-in (auth-config.js + main.js) ---------- */
+.auth-modal-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(3,5,12,.68);backdrop-filter:blur(6px)}
+.auth-modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:430px;
+  padding:32px 30px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.auth-modal h3{font-size:22px;margin-bottom:10px}
+.auth-modal p{color:var(--muted);font-size:15px;margin-bottom:22px}
