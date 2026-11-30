@@ -9,7 +9,7 @@
   var stars = document.querySelector(".stars");
   if (stars) {
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < 90; i++) {
+    for (var i = 0; i < 56; i++) {
       var s = document.createElement("i");
       var size = (Math.random() * 2 + 1).toFixed(1);
       s.style.width = size + "px";
@@ -27,13 +27,22 @@
   var progress = document.createElement("div");
   progress.className = "scroll-progress";
   document.body.appendChild(progress);
-  function onScroll() {
+  var scrollTicking = false;
+  function onScrollFrame() {
+    scrollTicking = false;
     if (header) header.classList.toggle("scrolled", window.scrollY > 24);
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  }
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(onScrollFrame);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScrollFrame();
 
   var burger = document.querySelector(".burger");
   var nav = document.querySelector(".nav nav");
@@ -82,31 +91,18 @@
     stage.addEventListener("mouseleave", function () { orb.style.translate = ""; });
   }
 
-  /* ---------- gentle scroll parallax on [data-parallax] ---------- */
-  var pxEls = document.querySelectorAll("[data-parallax]");
-  if (pxEls.length) {
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        pxEls.forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          var speed = parseFloat(el.getAttribute("data-parallax")) || 0.08;
-          var offset = (r.top - window.innerHeight / 2) * speed;
-          el.style.transform = "translateY(" + offset.toFixed(1) + "px)";
-        });
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
   /* ---------- card spotlight follows cursor ---------- */
   document.querySelectorAll(".card").forEach(function (card) {
+    var raf = null;
     card.addEventListener("mousemove", function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      if (raf) return;
+      var x = e.clientX, y = e.clientY;
+      raf = requestAnimationFrame(function () {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((x - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((y - r.top) / r.height * 100) + "%");
+        raf = null;
+      });
     });
   });
 

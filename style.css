@@ -31,17 +31,19 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   line-height:1.65;
   overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
 }
-::selection{background:rgba(139,92,246,.45)}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 
 /* ---------- animated starfield / aurora backdrop ---------- */
-.stars{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.stars i{position:absolute;border-radius:50%;background:#cfe6ff;opacity:.5;animation:twinkle 4s ease-in-out infinite}
+.stars{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;contain:strict}
+.stars i{position:absolute;border-radius:50%;background:#cfe6ff;opacity:.5;animation:twinkle 4s ease-in-out infinite;will-change:opacity}
 @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.75}}
-.aurora{position:fixed;inset:-20%;z-index:-3;pointer-events:none;
+.aurora{position:fixed;inset:-12%;z-index:-3;pointer-events:none;will-change:transform;
   background:
     radial-gradient(40% 32% at 22% 18%, rgba(56,225,255,.13), transparent 70%),
     radial-gradient(46% 36% at 80% 12%, rgba(139,92,246,.15), transparent 70%),
@@ -52,9 +54,9 @@ img,svg{display:block;max-width:100%}
 /* ---------- nav ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);
   display:flex;align-items:center;
-  background:rgba(5,7,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,7,15,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-header.scrolled{border-bottom-color:var(--line);background:rgba(5,7,15,.82)}
+header.scrolled{border-bottom-color:var(--line);background:rgba(5,7,15,.86)}
 .nav{width:100%;max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:19px}
 .logo .logo-mark{width:30px;height:30px;border-radius:9px;display:block;flex:none}
@@ -96,8 +98,9 @@ section.tight{padding:56px 0}
 .kicker{text-transform:uppercase;letter-spacing:.28em;font-size:12.5px;font-weight:700;color:var(--cyan);margin-bottom:14px}
 h1{font-size:clamp(40px,6vw,66px);line-height:1.06;font-weight:850;letter-spacing:-.02em}
 h2{font-size:clamp(30px,4vw,44px);line-height:1.14;font-weight:800;letter-spacing:-.015em;margin-bottom:16px}
-h3{font-size:20px;font-weight:700;margin-bottom:8px}
-.lead{color:var(--muted);font-size:clamp(16.5px,2vw,19px);max-width:640px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:clamp(16.5px,2vw,19px);max-width:640px;line-height:1.72}
+[id]{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .grad-text{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:gradSlide 7s ease-in-out infinite alternate}
 @keyframes gradSlide{from{background-position:0% 0}to{background-position:90% 0}}
@@ -105,9 +108,9 @@ h3{font-size:20px;font-weight:700;margin-bottom:8px}
 .center .lead{margin:0 auto}
 
 /* ---------- scroll reveal ---------- */
-.reveal{opacity:0;transform:translateY(38px) scale(.985);filter:blur(6px);
-  transition:opacity 1s cubic-bezier(.16,.8,.24,1),transform 1s cubic-bezier(.16,.8,.24,1),filter 1s cubic-bezier(.16,.8,.24,1)}
-.reveal.in{opacity:1;transform:none;filter:blur(0)}
+.reveal{opacity:0;transform:translateY(28px) scale(.985);
+  transition:opacity .9s cubic-bezier(.16,.8,.24,1),transform .9s cubic-bezier(.16,.8,.24,1)}
+.reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
 .reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
 .reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
@@ -123,11 +126,14 @@ h3{font-size:20px;font-weight:700;margin-bottom:8px}
     radial-gradient(circle at 34% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 26%),
     radial-gradient(circle at 50% 55%, #67e8f9 0%, #38bdf8 26%, #6366f1 58%, #7c3aed 82%, #3b1470 100%);
   box-shadow:0 0 60px rgba(56,189,248,.55),0 0 140px rgba(124,58,237,.45),inset 0 0 60px rgba(255,255,255,.22);
-  animation:orbFloat 7s ease-in-out infinite, orbBreathe 5s ease-in-out infinite;will-change:transform}
+  animation:orbFloat 7s ease-in-out infinite;will-change:transform}
 @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-@keyframes orbBreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
 .orb::before{content:"";position:absolute;inset:16% 12% 46% 14%;border-radius:50%;
   background:radial-gradient(ellipse at center, rgba(255,255,255,.5), transparent 70%);filter:blur(6px)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 55%, rgba(255,255,255,.38), transparent 62%);
+  opacity:.06;animation:orbGlow 5s ease-in-out infinite;will-change:opacity}
+@keyframes orbGlow{0%,100%{opacity:.06}50%{opacity:.32}}
 .orb-eye{position:absolute;top:44%;width:22px;height:30px;border-radius:50%;background:#0b1030;
   box-shadow:inset 0 0 6px rgba(0,0,0,.8);animation:blink 5.2s infinite}
 .orb-eye.l{left:36%}.orb-eye.r{right:36%}
@@ -162,9 +168,10 @@ h3{font-size:20px;font-weight:700;margin-bottom:8px}
 @media(max-width:960px){.grid.g3,.grid.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:28px;transition:transform .35s,border-color .35s,background .35s,box-shadow .35s;position:relative;overflow:hidden}
+  padding:28px;transition:transform .35s,border-color .35s,background .35s,box-shadow .35s;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(56,225,255,.12),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:rgba(56,225,255,.45);background:var(--panel-strong);box-shadow:0 22px 44px rgba(0,0,0,.35)}
+.card:hover{transform:translateY(-6px);border-color:rgba(56,225,255,.45);background:var(--panel-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 44px rgba(0,0,0,.35)}
 .card:hover::before{opacity:1}
 .card .icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,rgba(56,225,255,.18),rgba(139,92,246,.22));border:1px solid var(--line);
@@ -212,8 +219,8 @@ h3{font-size:20px;font-weight:700;margin-bottom:8px}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 @media(max-width:960px){.price-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
 .plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;
-  transition:transform .35s,box-shadow .35s,border-color .35s}
-.plan:hover{transform:translateY(-7px);border-color:rgba(56,225,255,.45);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+  transition:transform .35s,box-shadow .35s,border-color .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.plan:hover{transform:translateY(-7px);border-color:rgba(56,225,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px rgba(0,0,0,.4)}
 .plan.featured{background:linear-gradient(180deg,rgba(56,225,255,.09),rgba(139,92,246,.10));border-color:rgba(139,92,246,.55);
   box-shadow:0 0 0 1px rgba(139,92,246,.25),0 24px 60px rgba(88,60,220,.25)}
 .plan .pname{font-size:14px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -276,6 +283,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px;back
 .copyright{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
   .reveal{opacity:1;transform:none}
 }
@@ -297,9 +305,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px;back
 @media(max-width:960px){.look-grid.full{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.look-grid.full{grid-template-columns:1fr}}
 .look-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;position:relative;transition:transform .35s,border-color .35s,box-shadow .35s}
-.look-card:hover{transform:translateY(-6px);border-color:rgba(56,225,255,.45);box-shadow:0 22px 44px rgba(0,0,0,.35)}
-.look-card .ph{position:relative;overflow:hidden}
+  overflow:hidden;position:relative;transition:transform .35s,border-color .35s,box-shadow .35s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.look-card:hover{transform:translateY(-6px);border-color:rgba(56,225,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 44px rgba(0,0,0,.35)}
+.look-card .ph{position:relative;overflow:hidden;background:#0b1122}
+.look-card.being .ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:1;pointer-events:none;
+  background:radial-gradient(72% 92% at 50% 100%,rgba(56,225,255,.15),transparent 70%)}
 .look-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
   transition:transform .6s cubic-bezier(.2,.65,.25,1)}
 .look-card:hover img{transform:scale(1.05)}
@@ -324,8 +335,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px;back
    ============================================================ */
 
 /* ---------- scroll progress (element injected by main.js) ---------- */
-.scroll-progress{position:fixed;top:0;left:0;height:2.5px;width:0;z-index:60;
-  background:var(--grad);box-shadow:0 0 12px rgba(56,225,255,.7);pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:2.5px;width:100%;z-index:60;
+  background:var(--grad);box-shadow:0 0 12px rgba(56,225,255,.7);pointer-events:none;
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 
 /* ---------- typography refinement ---------- */
 h1,h2{font-kerning:normal;text-wrap:balance}
@@ -349,7 +361,8 @@ h1,h2{font-kerning:normal;text-wrap:balance}
 .btn:active{transform:translateY(0) scale(.985)}
 
 /* ---------- hover physics (tilt handled in main.js) ---------- */
-.card,.look-card,.plan,.post{transform-style:preserve-3d;will-change:transform}
+.card,.look-card,.plan,.post{transform-style:preserve-3d}
+.tilting{will-change:transform}
 .card,.post{transition:transform .5s cubic-bezier(.22,1.35,.36,1),border-color .35s,background .35s,box-shadow .5s}
 .plan{transition:transform .5s cubic-bezier(.22,1.35,.36,1),box-shadow .5s,border-color .35s}
 .look-card{transition:transform .5s cubic-bezier(.22,1.35,.36,1),border-color .35s,box-shadow .5s}
@@ -360,7 +373,7 @@ h1,h2{font-kerning:normal;text-wrap:balance}
     radial-gradient(circle at 34% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 26%),
     radial-gradient(circle at 50% 55%, #67e8f9 0%, #38bdf8 26%, #6366f1 58%, #7c3aed 82%, #3b1470 100%);
   background-size:100% 100%,170% 170%;background-position:0 0,50% 50%;
-  animation:orbFloat 7s ease-in-out infinite, orbBreathe 5s ease-in-out infinite, orbDrift 11s ease-in-out infinite alternate}
+  animation:orbFloat 7s ease-in-out infinite, orbDrift 11s ease-in-out infinite alternate}
 @keyframes orbDrift{from{background-position:0 0,38% 42%}to{background-position:0 0,64% 60%}}
 
 /* ---------- stats: completion pop ---------- */
@@ -424,8 +437,7 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
 
 /* ---------- section headlines: living gradient ---------- */
 .center h2{background:linear-gradient(92deg,#ffffff 15%,#a5f3fc 42%,#c4b5fd 62%,#f9a8d4 82%,#ffffff);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:gradSlide 9s ease-in-out infinite alternate}
+  background-size:220% 100%;background-position:30% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- animated inline-SVG feature icons ---------- */
 .card .icon{color:var(--cyan)}
@@ -502,7 +514,7 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
 .field input{width:100%;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;padding:12px 14px;color:var(--text);font-size:15px;
   font-family:inherit;transition:border-color .25s}
-.field input:focus{outline:none;border-color:var(--cyan)}
+.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,225,255,.16)}
 .form-msg{min-height:22px;font-size:14px;line-height:1.5;margin-top:14px;color:var(--pink)}
 .form-msg.ok{color:var(--cyan)}
 .account-submit{width:100%;justify-content:center;margin-top:10px}
@@ -516,3 +528,20 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
 .account-owns{list-style:none;margin:10px 0 8px;text-align:left}
 .account-owns li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;
   background:var(--panel);margin-bottom:8px;font-size:14.5px}
+
+/* ============================================================
+   V4 — smooth-scroll pass + premium finish
+   ============================================================ */
+.btn{letter-spacing:.01em}
+.btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 30px rgba(99,102,241,.35)}
+.btn.primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 38px rgba(139,92,246,.5)}
+.post{box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.demo-stage{background:#0b1122}
+@media(max-width:560px){
+  .account-card{padding:26px 20px}
+  .demo{padding:24px 18px}
+  .cta-band{padding:38px 22px}
+  .plan{padding:28px 22px}
+  section{padding:72px 0}
+  section.tight{padding:44px 0}
+}
