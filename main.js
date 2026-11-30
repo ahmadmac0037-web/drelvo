@@ -196,40 +196,10 @@
     });
   });
 
-  /* ---------- Sign in with Google (accounts) ---------- */
-  var authCfg = window.DRELVO_AUTH || { url: "", anonKey: "" };
-  function showAuthNote() {
-    var overlay = document.createElement("div");
-    overlay.className = "auth-modal-overlay";
-    overlay.innerHTML =
-      '<div class="auth-modal" role="dialog" aria-modal="true" aria-label="Accounts">' +
-      "<h3>Accounts open at launch</h3>" +
-      "<p>Accounts open at launch — your Lifetime and Cloud plans will live " +
-      "on your Google account. Buy once, sign in on any of your Macs, and " +
-      "everything you own is simply there.</p>" +
-      '<button type="button" class="btn primary small auth-modal-close">Got it</button>' +
-      "</div>";
-    document.body.appendChild(overlay);
-    function close() { overlay.remove(); }
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) close();
-    });
-    overlay.querySelector(".auth-modal-close").addEventListener("click", close);
-  }
-  document.querySelectorAll(".drelvo-signin").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (authCfg.url && authCfg.anonKey) {
-        // The backend exists: start the Google OAuth flow directly
-        // (no external SDK — just the authorize redirect).
-        var redirect = window.location.origin + window.location.pathname;
-        window.location = authCfg.url +
-          "/auth/v1/authorize?provider=google&redirect_to=" +
-          encodeURIComponent(redirect);
-      } else {
-        showAuthNote();
-      }
-    });
-  });
+  /* ---------- accounts ----------
+     Sign-in lives on account.html (see account.js): the header
+     "Sign in" links and the footer "Account" link take you there.
+     No account behaviour is wired into this shared file. */
 
   /* ---------- footer year ---------- */
   var year = document.querySelector("[data-year]");
