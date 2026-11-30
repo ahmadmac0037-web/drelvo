@@ -1,11 +1,11 @@
 /* ============================================================
    DRELVO — account backend config (public values only).
 
-   When Drelvo's account backend (Supabase) goes live at launch,
-   fill in the project's public URL and anon key here:
+   The account backend is a Supabase project (ref
+   mbrureyzghbyjjdtrmph). Its Project URL and anon key live here:
 
      window.DRELVO_AUTH = {
-       url: "https://<project-ref>.supabase.co",
+       url: "https://mbrureyzghbyjjdtrmph.supabase.co",
        anonKey: "<anon public key>"
      };
 
@@ -14,8 +14,12 @@
    backend is what protects account data. Never put a service
    key or any secret in this file.
 
-   Empty (today) = accounts not switched on yet: the "Sign in
-   with Google" buttons show the honest launch note instead of
-   starting a flow that cannot finish.
+   The account page (account.html + account.js) reads this config
+   and talks ONLY to this project URL: Google sign-in, email
+   sign-up / sign-in, password recovery, and the signed-in
+   customer's entitlements all go through it.
    ============================================================ */
-window.DRELVO_AUTH = { url: "", anonKey: "" };
+window.DRELVO_AUTH = {
+  url: "https://mbrureyzghbyjjdtrmph.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1icnVyZXl6Z2hieWpqZHRybXBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjMzMTAsImV4cCI6MjExMTU5OTMxMH0.QBWV6-iywFHboi1d5asBikOV7fkAxni_vpEX3OCXWuw"
+};

@@ -484,10 +484,34 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
   .center h2{animation:none}
 }
 
-/* ---------- account sign-in (auth-config.js + main.js) ---------- */
-.auth-modal-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:rgba(3,5,12,.68);backdrop-filter:blur(6px)}
-.auth-modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:430px;
-  padding:32px 30px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.auth-modal h3{font-size:22px;margin-bottom:10px}
-.auth-modal p{color:var(--muted);font-size:15px;margin-bottom:22px}
+/* ---------- account page (account.html + account.js) ---------- */
+.account-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;
+  padding:34px 32px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.account-card h2{font-size:24px;margin-bottom:6px}
+.account-card .sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.account-panel[hidden]{display:none}
+.account-google{width:100%;justify-content:center}
+.account-divider{display:flex;align-items:center;gap:14px;color:var(--faint);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 4px}
+.account-divider::before,.account-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.field{margin-top:16px;text-align:left}
+.field label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--muted);margin-bottom:7px}
+.field label .opt{color:var(--faint);font-weight:400}
+.field input{width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;color:var(--text);font-size:15px;
+  font-family:inherit;transition:border-color .25s}
+.field input:focus{outline:none;border-color:var(--cyan)}
+.form-msg{min-height:22px;font-size:14px;line-height:1.5;margin-top:14px;color:var(--pink)}
+.form-msg.ok{color:var(--cyan)}
+.account-submit{width:100%;justify-content:center;margin-top:10px}
+.account-links{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.linklike{background:none;border:none;color:var(--cyan);font-size:14px;cursor:pointer;
+  font-family:inherit;padding:0}
+.linklike:hover{text-decoration:underline}
+.account-note{text-align:center;color:var(--faint);font-size:13.5px;margin-top:18px}
+.account-owns-title{font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--muted);text-transform:uppercase}
+.account-owns{list-style:none;margin:10px 0 8px;text-align:left}
+.account-owns li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);margin-bottom:8px;font-size:14.5px}
