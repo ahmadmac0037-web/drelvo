@@ -545,3 +545,19 @@ video.anim-frame{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:to
   section{padding:72px 0}
   section.tight{padding:44px 0}
 }
+
+/* ============================================================
+   V5 — beings only + live particle heroes
+   The portrait collection is gone. Aurel's hero and feature
+   images are now live particle canvases (being-particles.js);
+   the static <img> remains underneath as the fallback.
+   ============================================================ */
+.hero-being{position:relative;z-index:3;height:442px;aspect-ratio:1/2;flex:none}
+.hero-being img.hero-character{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;right:auto;bottom:auto;border:none;border-radius:0;
+  background:transparent;box-shadow:none;animation:none}
+img[data-being-live]{transition:opacity .9s ease}
+.being-live>img[data-being-live]{opacity:0}
+.being-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.look-card .ph .being-canvas{z-index:1}
+@media(max-width:560px){.hero-being{height:336px}}
