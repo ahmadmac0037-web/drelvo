@@ -26,6 +26,11 @@
 
   var instances = [];
   var rafId = null;
+  var lastT = 0;   // frame timestamp EMA source — MUST be declared:
+                   // in strict mode, frame() reading an undeclared
+                   // lastT threw ReferenceError on the first frame and
+                   // killed the whole loop (owner bug 2026-12-01: hero
+                   // stayed a static picture on every browser).
 
   /* ---------- colour-bucketed glow sprites ---------- */
   function makeSprite(r, g, b) {
@@ -242,14 +247,30 @@
       var b = instances[i];
       if (!b.active) continue;
       any = true;
-      if (!b.dots) { b.sample(); if (!b.dots) { b.active = false; continue; } }
-      b.ema = b.ema * 0.95 + dt * 0.05;
-      b.frames++;
-      if (b.frames % 90 === 0) {
-        if (b.ema > 27 && b.stride < 4 && b.dots.n / (b.stride + 1) >= MIN_DOTS / 2) b.stride++;
-        else if (b.ema < 15 && b.stride > 1) b.stride--;
+      try {
+        if (!b.dots) {
+          b.sample();
+          if (!b.dots) {
+            // Sampling can fail transiently (image not decoded yet on a
+            // slow phone). Retry on later frames instead of giving up
+            // forever; only stop after ~3 s of failed attempts.
+            b.sampleTries = (b.sampleTries || 0) + 1;
+            if (b.sampleTries > 180) b.active = false;
+            continue;
+          }
+        }
+        b.ema = b.ema * 0.95 + dt * 0.05;
+        b.frames++;
+        if (b.frames % 90 === 0) {
+          if (b.ema > 27 && b.stride < 4 && b.dots.n / (b.stride + 1) >= MIN_DOTS / 2) b.stride++;
+          else if (b.ema < 15 && b.stride > 1) b.stride--;
+        }
+        b.draw(now);
+      } catch (e) {
+        // One bad instance must never kill the shared loop or the
+        // other beings; disable only this instance.
+        b.active = false;
       }
-      b.draw(now);
     }
     if (any && !document.hidden) rafId = requestAnimationFrame(frame);
     else lastT = 0;
