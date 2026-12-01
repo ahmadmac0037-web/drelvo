@@ -197,6 +197,20 @@
      "Sign in" links and the footer "Account" link take you there.
      No account behaviour is wired into this shared file. */
 
+  /* ---------- share ---------- */
+  document.querySelectorAll(".share-native").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var data = { title: document.title, text: "Someone lives in your Mac now — meet Drelvo, an AI character who talks with you, remembers you, and helps around your Mac.", url: window.location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(function () {
+          var old = btn.textContent; btn.textContent = "Link copied!";
+          setTimeout(function () { btn.textContent = old; }, 2000);
+        }).catch(function () {});
+      }
+    });
+  });
+
   /* ---------- footer year ---------- */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
