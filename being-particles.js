@@ -24,6 +24,31 @@
   var DPR_CAP = 1.5;
   var SAMPLE_W = 168;       // sampling grid width (px)
 
+  /* Radial falloff (owner fix 2026-12-02): the source artwork's glow
+   * fills its whole rectangular frame, so an unweighted sample fills
+   * the rectangle too and the box edge shows against the page. Dots
+   * are thinned and dimmed by an elliptical radial fade centred on
+   * the figure, so the cloud dissolves into the page at the rim and
+   * no rectangular edge survives. Bright figure dots (hair, shoulder
+   * highlights) keep part of their presence — the fade bites hardest
+   * on the dim ambient glow that made the box visible. */
+  var FADE_CX = 0.5, FADE_CY = 0.46;   // figure centre (normalised)
+  var FADE_RX = 0.52, FADE_RY = 0.52;  // ellipse radii (normalised)
+  var FADE_R0 = 0.70;                  // full strength inside this r
+  var FADE_R1 = 1.05;                  // fully dissolved at this r
+  function radialFade(nx, ny, lum) {
+    var ex = (nx - FADE_CX) / FADE_RX, ey = (ny - FADE_CY) / FADE_RY;
+    var rr = Math.sqrt(ex * ex + ey * ey);
+    var base;
+    if (rr <= FADE_R0) base = 1;
+    else if (rr >= FADE_R1) base = 0;
+    else {
+      var t = (rr - FADE_R0) / (FADE_R1 - FADE_R0);
+      base = 1 - t * t * (3 - 2 * t);
+    }
+    return base + (1 - base) * lum * 0.4;
+  }
+
   var instances = [];
   var rafId = null;
   var lastT = 0;   // frame timestamp EMA source — MUST be declared:
@@ -139,8 +164,9 @@
         var r = data[i], g = data[i + 1], b = data[i + 2];
         var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
         if (lum < 0.07) continue;
-        if (Math.random() > 0.22 + 0.78 * lum) continue;
-        cand.push([x / SW, y / SH, r, g, b, lum]);
+        var fade = radialFade(x / SW, y / SH, lum);
+        if (Math.random() > (0.22 + 0.78 * lum) * fade) continue;
+        cand.push([x / SW, y / SH, r, g, b, lum, fade]);
       }
     }
     if (cand.length < 60) return;
@@ -161,6 +187,7 @@
       ph1: new Float32Array(n), ph2: new Float32Array(n),
       ph3: new Float32Array(n), spd: new Float32Array(n),
       size: new Float32Array(n), lum: new Float32Array(n),
+      fade: new Float32Array(n),
       bucket: new Uint8Array(n), delay: new Float32Array(n)
     };
     var bucketSum = {}, bucketCount = {};
@@ -174,6 +201,7 @@
       dots.ph3[d] = Math.random() * 6.283;
       dots.spd[d] = 0.5 + Math.random() * 0.9;
       dots.lum[d] = c[5];
+      dots.fade[d] = c[6];
       dots.size[d] = 1.5 + c[5] * 2.1;
       var dcx = c[0] - 0.5, dcy = c[1] - 0.45;
       dots.delay[d] = Math.sqrt(dcx * dcx + dcy * dcy) * 0.9 + Math.random() * 0.25;
@@ -218,7 +246,8 @@
       var x = (dots.sx[d] + (hx + driftX - dots.sx[d]) * e) * W;
       var y = (dots.sy[d] + (hy + driftY - dots.sy[d]) * e) * H;
       var shimmer = 0.60 + 0.40 * Math.sin(T * (0.7 + dots.spd[d]) + dots.ph3[d]);
-      ctx.globalAlpha = Math.max(0, Math.min(1, shimmer * (0.25 + 0.75 * e)));
+      ctx.globalAlpha = Math.max(0, Math.min(1,
+        shimmer * (0.25 + 0.75 * e) * dots.fade[d]));
       var s = dots.size[d] * sizeScale * (0.8 + 0.2 * e);
       ctx.drawImage(this.buckets[dots.bucket[d]], x - s, y - s, s * 2, s * 2);
     }
