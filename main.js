@@ -211,6 +211,24 @@
     });
   });
 
+  /* ---------- connectors "See all" ---------- */
+  document.querySelectorAll("[data-see-all]").forEach(function (btn) {
+    var panel = document.querySelector("[data-see-all-panel]");
+    if (!panel) return;
+    btn.addEventListener("click", function () {
+      var open = !panel.hasAttribute("hidden");
+      if (open) {
+        panel.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "See all connectors";
+      } else {
+        panel.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        btn.textContent = "Show fewer connectors";
+      }
+    });
+  });
+
   /* ---------- footer year ---------- */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
