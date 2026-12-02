@@ -3,5 +3,14 @@
   "url": "https://github.com/ahmadmac0037-web/drelvo/releases/download/v1.0.3/Drelvo.zip",
   "sha256": "c5f3c19595428ac686989bd8fe8f08fc3b67525aeabb277d96ccfb3860950d74",
   "notes": "Ab sirf 6 beings — Aurel aur uske saathi; puranay portrait characters khatam. Sunne ki durusti: tumhare bolte hue wo khamosh rehta hai, aik hi baat bar bar nahi dohrata, aur camera ka button ab main screen par hai.",
-  "published": "2026-12-01T14:02:26Z"
+  "published": "2026-12-01T14:02:26Z",
+  "mobile": {
+    "version": "0.1.0",
+    "platform": "android",
+    "url": "https://github.com/ahmadmac0037-web/drelvo/releases/download/mobile-v0.1.0/Drelvo-Android-0.1.0.apk",
+    "sha256": "0078028a34f67a1aea5d580455e08d1b6a07fed9379b57a0015dd1c70b4b17e0",
+    "size_bytes": 4848088,
+    "notes": "Drelvo Mobile 0.1.0 — the free Android app. Pairs with Drelvo on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.",
+    "published": "2026-12-02"
+  }
 }
